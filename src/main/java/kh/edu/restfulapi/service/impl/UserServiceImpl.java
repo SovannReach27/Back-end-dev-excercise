@@ -3,6 +3,8 @@ package kh.edu.restfulapi.service.impl;
 
 import kh.edu.restfulapi.dto.UserCreateRequest;
 import kh.edu.restfulapi.dto.UserResponse;
+import kh.edu.restfulapi.dto.UserUpdateRequest;
+import kh.edu.restfulapi.mapper.UserMapper;
 import kh.edu.restfulapi.model.User;
 import kh.edu.restfulapi.repository.UserRepository;
 import kh.edu.restfulapi.service.UserService;
@@ -21,13 +23,30 @@ import java.util.UUID;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
+    private final UserMapper userMapper;
 
-//    private final UserRepository userRepository;
+
+    public UserResponse updateById(UUID id, UserUpdateRequest userUpdateRequest){
+        User user = userRepository.findById(id)
+                .orElseThrow(()-> new ResponseStatusException
+                        (HttpStatus.NOT_FOUND, "Resource not found"));
+        log.info("Before mapping: {} " ,user);
+        userMapper.mapUserUpdateRequestToUser(userUpdateRequest, user);
+        log.info("After mapping: {}",user);
+
+
+        userRepository.save(user);
+        return userMapper.mapUserToUserResponce(user);
+
+
+
+    }
 
     @Override
     public void deleteById(UUID id) {
         User user = userRepository.findById(id)
-                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND,"Resource not found"));
+                .orElseThrow(()-> new ResponseStatusException
+                        (HttpStatus.NOT_FOUND,"Resource not found"));
 
     }
 

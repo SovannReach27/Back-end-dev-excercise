@@ -28,8 +28,15 @@ public class Datainitialization {
             user2.setPassword("1234");
             user2.setIsActive(true);
 
+            User user3 = new User();
+            user3.setFullname("Reach");
+            user3.setUsername("Sovann Reach");
+            user3.setPassword("qwer");
+            user3.setIsActive(false);
+
             userRepository.save(user);
             userRepository.save(user2);
+            userRepository.save(user3);
 
         }
     }

@@ -2,6 +2,7 @@ package kh.edu.restfulapi.service;
 
 import kh.edu.restfulapi.dto.UserCreateRequest;
 import kh.edu.restfulapi.dto.UserResponse;
+import kh.edu.restfulapi.dto.UserUpdateRequest;
 import kh.edu.restfulapi.model.User;
 
 import java.util.List;
@@ -18,4 +19,6 @@ public interface UserService {
     User getByid(UUID id);
 
     UserResponse getById(UUID id);
+
+    UserResponse updateById(UUID id, UserUpdateRequest userUpdateRequest);
 }
