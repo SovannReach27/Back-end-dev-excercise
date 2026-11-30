@@ -3,7 +3,7 @@ package kh.edu.restfulapi.init;
 
 import jakarta.annotation.PostConstruct;
 import kh.edu.restfulapi.model.User;
-import kh.edu.restfulapi.repositiory.UserRepository;
+import kh.edu.restfulapi.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

@@ -1,4 +1,4 @@
-package kh.edu.restfulapi.repositiory;
+package kh.edu.restfulapi.repository;
 
 import kh.edu.restfulapi.model.Products;
 import org.springframework.data.jpa.repository.JpaRepository;

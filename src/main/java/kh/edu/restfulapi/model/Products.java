@@ -1,11 +1,9 @@
 package kh.edu.restfulapi.model;
 
-import com.google.errorprone.annotations.Var;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.type.descriptor.jdbc.VarcharUUIDJdbcType;
 
 import java.math.BigDecimal;
 
@@ -35,7 +33,7 @@ public class Products {
     private Boolean isAvailable;
 
     @ManyToOne
-    private Categories categories;
+    private Category categories;
 
 
 }

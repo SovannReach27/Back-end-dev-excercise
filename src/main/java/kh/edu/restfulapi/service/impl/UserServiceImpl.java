@@ -4,7 +4,7 @@ package kh.edu.restfulapi.service.impl;
 import kh.edu.restfulapi.dto.UserCreateRequest;
 import kh.edu.restfulapi.dto.UserResponse;
 import kh.edu.restfulapi.model.User;
-import kh.edu.restfulapi.repositiory.UserRepository;
+import kh.edu.restfulapi.repository.UserRepository;
 import kh.edu.restfulapi.service.UserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,7 +26,10 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void deleteById(UUID id) {
-        }
+        User user = userRepository.findById(id)
+                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND,"Resource not found"));
+
+    }
 
     @Override
     public UserResponse create(UserCreateRequest userCreateRequest){
