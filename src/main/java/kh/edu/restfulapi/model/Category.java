@@ -19,7 +19,7 @@ public class Category {
     @Column(unique = true , nullable = false , length = 30)
     private String name;
 
-    @Column(unique = true , nullable = false)
+    @Column(unique = false , nullable = false)
     private String icon;
 
 }
