@@ -26,6 +26,7 @@ public class UserServiceImpl implements UserService {
     private final UserMapper userMapper;
 
 
+
     public UserResponse updateById(UUID id, UserUpdateRequest userUpdateRequest){
         User user = userRepository.findById(id)
                 .orElseThrow(()-> new ResponseStatusException
@@ -37,9 +38,6 @@ public class UserServiceImpl implements UserService {
 
         userRepository.save(user);
         return userMapper.mapUserToUserResponce(user);
-
-
-
     }
 
     @Override
@@ -52,6 +50,21 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse create(UserCreateRequest userCreateRequest){
+
+//    if(userRepository.existsByUsername(UserCreateRequest.username())){
+//        throw new ResponseStatusException(
+//                HttpStatus.CONFLICT,
+//                "Username ready exits"
+//        );
+//    }
+    userRepository.findByUsername(userCreateRequest.username())
+            .ifPresent((user )-> {
+                        throw new ResponseStatusException(
+                                HttpStatus.CONFLICT,
+                                "Username ready exits");
+            });
+
+
         User user = new User();
         user.setFullname(userCreateRequest.fullname());
         user.setUsername(userCreateRequest.username());
